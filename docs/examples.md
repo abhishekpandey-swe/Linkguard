@@ -156,36 +156,50 @@ Only links for which Linkguard identified a permanent redirect with a different 
 
 Use `--json` when another tool needs structured results. The JSON document includes the number of scanned files, any empty-scan warning, the number of fixed redirects, and per-link result details.
 
-Example using Python's standard library:
-
-```bash
-linkguard docs/ --json > linkguard-results.json
-```
+Example script using Python's standard library (save it as `scripts/check_links.py`):
 
 ```python
 import json
-from pathlib import Path
+import subprocess
+import sys
 
-report = json.loads(Path("linkguard-results.json").read_text(encoding="utf-8"))
+completed = subprocess.run(
+    [
+        "linkguard",
+        "docs/",
+        "--json",
+        "--strict-redirects",
+        "--fail-on-empty",
+    ],
+    capture_output=True,
+    text=True,
+    check=False,
+)
+
+report = json.loads(completed.stdout)
 
 print(f"Scanned {report['files_scanned']} Markdown file(s)")
 if report["warning"]:
     print(report["warning"])
 
-failures = [
-    result
-    for result in report["results"]
-    if result["status"] == "broken"
-]
+for result in report["results"]:
+    if result["status"] == "broken":
+        print(f"{result['file']}:{result['line']}: {result['target']}")
 
-for failure in failures:
-    print(f"{failure['file']}:{failure['line']}: {failure['target']}")
+if completed.stderr:
+    print(completed.stderr, file=sys.stderr, end="")
 
-if failures:
-    raise SystemExit(1)
+# Preserve Linkguard's exit status for the calling script or CI job.
+raise SystemExit(completed.returncode)
 ```
 
-Linkguard itself returns exit code `1` for broken links (and for redirects in strict mode), and `2` for usage or configuration errors. A shell pipeline should preserve that exit code if the calling script relies on it.
+Run it after installing Linkguard:
+
+```bash
+python scripts/check_links.py
+```
+
+The script preserves Linkguard's exit code: `0` for a passing scan, `1` for broken links, strict-mode permanent redirects, or an empty scan, and `2` for usage or configuration errors.
 
 ---
 
