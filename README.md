@@ -69,6 +69,10 @@ linkguard . --ignore-url "localhost|example\.com"
 linkguard . --json
 ```
 
+## More examples
+
+See [Common usage examples](./docs/examples.md) for complete setups covering GitHub Actions, monorepos, pre-commit, ignore patterns, TOML configuration, redirect fixes, and JSON output.
+
 ## Configuration (`pyproject.toml`)
 
 You can configure defaults in `[tool.linkguard]`:
