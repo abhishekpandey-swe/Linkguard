@@ -23,7 +23,7 @@ jobs:
   linkguard:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check documentation links
         uses: Aws-Abdulsattar/Linkguard@v0.4.0
         with:
@@ -41,7 +41,7 @@ Pin the Action to a full commit SHA in production workflows, and update that SHA
 A monorepo may contain multiple applications, each with its own documentation. Set the Action's `path` input to the directory you want Linkguard to scan:
 
 ```yaml
-- uses: actions/checkout@v4
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 - name: Check docs links
   uses: Aws-Abdulsattar/Linkguard@v0.4.0
   with:
@@ -87,7 +87,7 @@ Use `--ignore-url` with a regular expression. A match against either a link targ
 For example, ignore localhost URLs and links found in generated documentation:
 
 ```bash
-linkguard docs/ --ignore-url 'localhost|127\\.0\\.0\\.1' --ignore-url '^docs/generated/'
+linkguard docs/ --ignore-url 'localhost|127\.0\.0\.1' --ignore-url '^docs/generated/'
 ```
 
 The first expression matches targets containing `localhost` or `127.0.0.1`. The second matches source paths beginning with `docs/generated/`. Patterns are regular expressions, not shell globs.
@@ -98,7 +98,7 @@ The same setting is available in the GitHub Action:
 - uses: Aws-Abdulsattar/Linkguard@v0.4.0
   with:
     path: docs/
-    ignore-url: 'localhost|127\\.0\\.0\\.1|docs/generated/'
+    ignore-url: 'localhost|127\.0\.0\.1|docs/generated/'
 ```
 
 Quote patterns in YAML and shell commands so the shell or YAML parser does not reinterpret special characters.
