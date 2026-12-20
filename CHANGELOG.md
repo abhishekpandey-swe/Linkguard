@@ -6,6 +6,10 @@ and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Add practical examples for GitHub Actions, monorepos, pre-commit, ignore patterns, configuration, redirect fixes, and JSON output in `docs/examples.md`.
+
 ### Changed
 
 - Improved exit-code-2 error messages in `cli.py` and `config.py` with example
