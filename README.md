@@ -102,7 +102,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Aws-Abdulsattar/Linkguard@v0.2.0
+      - uses: Aws-Abdulsattar/Linkguard@v0.4.0
         with:
           strict-redirects: "true"
 ```
@@ -129,7 +129,7 @@ today. Pinning the Action itself to a full commit SHA works the same way.
 ```yaml
 repos:
   - repo: https://github.com/Aws-Abdulsattar/Linkguard
-    rev: v0.2.0
+    rev: v0.4.0
     hooks:
       - id: linkguard
 ```
